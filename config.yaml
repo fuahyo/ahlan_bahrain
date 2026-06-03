@@ -1,0 +1,102 @@
+version: 0.0.1
+scraper_image: gcr.io/answers-engine-cloud/dhero-scraper-worker:latest
+
+seeder:
+  file: ./seeder/seeder.rb
+  disabled: false
+
+parsers:
+  - page_type: listings
+    file: ./parsers/listings.rb
+    disabled: true
+  - page_type: restaurant_details
+    file: ./parsers/restaurant_details.rb
+    disabled: false
+  - page_type: menu_listings
+    file: ./parsers/menu_listings.rb
+    disabled: false
+  - page_type: menu
+    file: ./parsers/menu.rb
+    disabled: false
+
+exporters:
+  - exporter_name: items_a3
+    exporter_type: json
+    collection: items
+    write_mode: line
+    start_on_job_done: true
+    export_filename: <name>_A3Items_<d:yyyyMMdd>
+    no_subfolder: true
+    export_extension: json.gz
+    no_tar: true
+    excluded_fields:
+      - _id
+      - _gid
+      - _collection
+      - _created_at
+      - _job_id
+      - id
+      - restaurant_id
+
+  - exporter_name: locations_a1
+    exporter_type: json
+    collection: locations
+    write_mode: line
+    start_on_job_done: true
+    export_filename: <name>_A1Restaurants_<d:yyyyMMdd>
+    no_subfolder: true
+    export_extension: json.gz
+    no_tar: true
+    excluded_fields:
+      - _id
+      - _gid
+      - _collection
+      - _created_at
+      - _job_id
+      - id
+      - restaurant_id
+      - cuisine_name
+      - opening_hours
+      - restaurant_tags
+      - restaurant_delivery_zones
+      - img_url
+      - description
+      - free_field
+      - input_lat
+      - input_long
+      - is_permanently_closed
+
+  - exporter_name: locations_a2
+    exporter_type: json
+    collection: locations
+    write_mode: line
+    start_on_job_done: true
+    export_filename: <name>_A2Restaurants_<d:yyyyMMdd>
+    no_subfolder: true
+    export_extension: json.gz
+    no_tar: true
+    excluded_fields:
+      - _id
+      - _gid
+      - _collection
+      - _created_at
+      - _job_id
+      - id
+      - restaurant_id
+      - restaurant_name
+      - restaurant_address
+      - restaurant_post_code
+      - restaurant_area
+      - restaurant_lat
+      - restaurant_long
+      - restaurant_city
+      - restaurant_country
+      - restaurant_delivers
+      - phone_number
+      - restaurant_rating
+      - restaurant_position
+      - number_of_ratings
+      - main_cuisine
+      - input_lat
+      - input_long
+      - is_permanently_closed

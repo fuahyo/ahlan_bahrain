@@ -1,0 +1,5 @@
+fixtures/*.json
+fixtures/*.html
+feasibility_check/*.json
+feasibility_check/*.md
+!fixtures/.gitkeep
