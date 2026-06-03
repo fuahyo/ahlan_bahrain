@@ -6,18 +6,15 @@ seeder:
   disabled: false
 
 parsers:
+  - page_type: seed
+    file: ./parsers/seed.rb
+    disabled: false
   - page_type: listings
     file: ./parsers/listings.rb
-    disabled: true
+    disabled: false 
   - page_type: restaurant_details
     file: ./parsers/restaurant_details.rb
-    disabled: false
-  - page_type: menu_listings
-    file: ./parsers/menu_listings.rb
-    disabled: false
-  - page_type: menu
-    file: ./parsers/menu.rb
-    disabled: false
+    disabled: false 
 
 exporters:
   - exporter_name: items_a3
@@ -37,6 +34,13 @@ exporters:
       - _job_id
       - id
       - restaurant_id
+      - sku
+      - barcode
+      - item_attributes
+      - is_available
+      - category_name 
+      - img_url
+      - original_price
 
   - exporter_name: locations_a1
     exporter_type: json

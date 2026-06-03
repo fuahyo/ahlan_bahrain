@@ -1,5 +1,5 @@
 fixtures/*.json
 fixtures/*.html
-feasibility_check/*.json
-feasibility_check/*.md
+fixtures/*.rb
+feasibility_check
 !fixtures/.gitkeep

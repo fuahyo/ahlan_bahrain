@@ -119,23 +119,27 @@ else
       warn "[DETAILS] output error outlet_id=#{vars['outlet_id']} #{e.class}: #{e.message}"
     end
 
-    pages << {
-      url: AhlanApi.store_info_url,
-      page_type: 'menu_listings',
-      method: 'POST',
-      headers: ReqHeaders::API_HEADERS,
-      body: page['body'],
-      priority: 70,
-      vars: vars.merge(
-        'loc_id' => lead_id,
-        'restaurant_name' => restaurant_name,
-        'restaurant_url' => restaurant_url,
-        'cuisine' => main_cuisine,
-        'city_url_index' => city_url_index,
-        'zone_url_index' => zone_url_index,
-        'url_index' => url_index
-      ),
-    }
+    menu_vars = vars.merge(
+      'loc_id' => lead_id,
+      'restaurant_name' => restaurant_name,
+      'restaurant_url' => restaurant_url,
+      'cuisine' => main_cuisine,
+      'city_url_index' => city_url_index,
+      'zone_url_index' => zone_url_index,
+      'url_index' => url_index
+    )
+    item_count = AhlanApi.emit_menu_items(
+      page: page,
+      outlet: outlet,
+      vars: menu_vars,
+      outputs: outputs,
+      log_prefix: '[DETAILS]'
+    )
+    if item_count.zero?
+      warn "[DETAILS] no menu items outlet_id=#{vars['outlet_id']} categories=#{Array(outlet['category_list']).length}"
+    else
+      warn "[DETAILS] menu items=#{item_count} outlet_id=#{vars['outlet_id']} loc_id=#{lead_id}"
+    end
   end
 end
 
