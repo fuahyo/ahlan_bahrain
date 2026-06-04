@@ -38,16 +38,16 @@ exporters:
       - barcode
       - item_attributes
       - is_available
-      - category_name 
+      - category_name
       - img_url
-      - original_price
+      - cuisine
 
   - exporter_name: locations_a1
     exporter_type: json
     collection: locations
     write_mode: line
     start_on_job_done: true
-    export_filename: <name>_A1Restaurants_<d:yyyyMMdd>
+    export_filename: "<name>_A1Restaurants_<d:yyyyMMdd>"
     no_subfolder: true
     export_extension: json.gz
     no_tar: true
@@ -66,16 +66,13 @@ exporters:
       - img_url
       - description
       - free_field
-      - input_lat
-      - input_long
-      - is_permanently_closed
 
   - exporter_name: locations_a2
     exporter_type: json
     collection: locations
     write_mode: line
     start_on_job_done: true
-    export_filename: <name>_A2Restaurants_<d:yyyyMMdd>
+    export_filename: "<name>_A2Restaurants_<d:yyyyMMdd>"
     no_subfolder: true
     export_extension: json.gz
     no_tar: true
@@ -104,3 +101,5 @@ exporters:
       - input_lat
       - input_long
       - is_permanently_closed
+      - img_url
+      - description

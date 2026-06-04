@@ -35,6 +35,7 @@ else
     main_cuisine = outlet['cuisine_name']&.strip
     main_cuisine = main_cuisine&.split(',')&.first&.strip
     main_cuisine = vars['listing_cuisine']&.strip if main_cuisine.nil? || main_cuisine.empty?
+    main_cuisine = nil if main_cuisine.nil? || main_cuisine.to_s.strip.empty?
 
     cuisine_name = AhlanApi.cuisine_name_hash(outlet['cuisine_name'])
     phone_number = outlet['contact_phone']&.strip
@@ -72,6 +73,9 @@ else
       from_closed_list: vars['from_closed_list'] == true
     )
 
+    description = outlet['deeplink_description']&.strip
+    description = nil if description&.empty?
+
     free_field = {
       outlets_id: outlet['outlets_id'] || vars['outlet_id'],
       vendors_id: outlet['vendors_id'] || vars['vendors_id'],
@@ -80,6 +84,7 @@ else
       city_url_index: city_url_index,
       delivery_pickup_support: outlet['delivery_pickup_support'],
       open_status: outlet['open_status'],
+      description: description,
     }
 
     begin
@@ -88,7 +93,6 @@ else
         _id: lead_id,
         date: AhlanApi.scrape_timestamp(page),
         url: restaurant_url,
-        crawled_source: AhlanApi::CRAWLED_SOURCE,
         free_field: free_field,
         lead_id: lead_id,
         restaurant_name: restaurant_name,
@@ -110,7 +114,6 @@ else
         restaurant_tags: restaurant_tags,
         restaurant_delivery_zones: restaurant_delivery_zones,
         img_url: outlet['featured_image'] || outlet['logo_image'],
-        description: outlet['deeplink_description'],
         input_lat: vars['listing_lat'],
         input_long: vars['listing_long'],
         is_permanently_closed: is_permanently_closed,

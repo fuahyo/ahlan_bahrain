@@ -135,7 +135,7 @@ module AhlanApi
   end
 
   def cuisine_name_hash(cuisine_string)
-    return nil if cuisine_string.nil? || cuisine_string.to_s.strip.empty?
+    return {} if cuisine_string.nil? || cuisine_string.to_s.strip.empty?
 
     cuisine_string.to_s.split(',').map(&:strip).reject(&:empty?).each_with_index.each_with_object({}) do |(name, idx), hash|
       hash["cuisine#{idx + 1}"] = name
@@ -181,7 +181,6 @@ module AhlanApi
     restaurant_url = vars['restaurant_url']
     lead_id = vars['loc_id']
     restaurant_name = vars['restaurant_name'] || outlet['outlet_name']
-    cuisine = vars['cuisine'] || outlet['cuisine_name']&.split(',')&.first&.strip
 
     categories.each do |category|
       next unless category.is_a?(Hash)
@@ -231,8 +230,7 @@ module AhlanApi
             url: item_url, 
             free_field: nil,
             currency: CURRENCY,
-            lead_id: lead_id, 
-            cuisine: cuisine,
+            lead_id: lead_id,
             item_id: item_id,
             item_name: item_name,
             item_description: item_description,
